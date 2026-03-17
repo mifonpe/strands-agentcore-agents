@@ -35,7 +35,7 @@ VERSION             ?= latest
 IMAGE_TAG            = $(ECR_REPO_URL):$(VERSION)
 IMAGE_TAG_LATEST     = $(ECR_REPO_URL):latest
 
-.PHONY: dev dev-down build ecr-login publish deploy deploy-ui 
+.PHONY: dev dev-down build ecr-login publish deploy deploy-ui tf-init tf-plan tf-apply tf-destroy
 
 # ── Local development ──────────────────────────────────────────────────────────
 
@@ -103,3 +103,19 @@ deploy-ui:
 	  -e AGENT_RUNTIME_ARN=$(AGENT_RUNTIME_ARN) \
 	  -p 8000:8000 \
 	  ui:latest
+
+# ── Terraform ──────────────────────────────────────────────────────────────────
+
+tf-init:
+	terraform -chdir=iac init
+
+tf-plan:
+	terraform -chdir=iac plan
+
+tf-apply:
+	terraform -chdir=iac apply
+
+tf-destroy:
+	@echo "Emptying S3 buckets before destroy..."
+	@aws s3 rm s3://$(DATA_SOURCE_BUCKET) --recursive 2>/dev/null || true
+	terraform -chdir=iac destroy
