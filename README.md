@@ -16,15 +16,15 @@ This repository contains **two agents** with different deployment models:
  Chainlit UI               │            Amazon Bedrock AgentCore                  │
  (ui/ - local or Docker)   │                                                      │
       │                    │  ┌────────────────────┐   ┌────────────────────────┐ │
-      │  invoke_agent      │  │  AgentCore Runtime  │   │   AgentCore Memory     │ │
-      │  _runtime(ARN)     │  │  (agent/ container) │──▶│   (long-term memory)   │ │
-      └───────────────────▶│  │                     │   └────────────────────────┘ │
-                           │  │  ├─ Claude Sonnet   │                              │
-                           │  │  ├─ KB (RAG via S3  │   ┌────────────────────────┐ │
-                           │  │  │   Vectors)        │   │   AgentCore Gateway    │ │
-                           │  │  ├─ Guardrails      │──▶│   (MCP / IAM auth)     │ │
-                           │  │  └─ Gateway tools   │   │  ├─ commit-message λ   │ │
-                           │  │     (via MCP)       │   │  └─ kv-store λ         │ │
+      │  invoke_agent      │  │  AgentCore Runtime │   │   AgentCore Memory     │ │
+      │  _runtime(ARN)     │  │  (agent/ container)│──▶│   (long-term memory)   │ │
+      └───────────────────▶│  │                    │   └────────────────────────┘ │
+                           │  │  ├─ Claude Sonnet  │                              │
+                           │  │  ├─ KB (RAG via S3 │   ┌────────────────────────┐ │
+                           │  │  │   Vectors)      │   │   AgentCore Gateway    │ │
+                           │  │  ├─ Guardrails     │──▶│   (MCP / IAM auth)     │ │
+                           │  │  └─ Gateway tools  │   │  ├─ commit-message λ   │ │
+                           │  │     (via MCP)      │   │  └─ kv-store λ         │ │
                            │  └────────────────────┘   └────────────────────────┘ │
                            └──────────────────────────────────────────────────────┘
 ```
