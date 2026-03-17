@@ -1,0 +1,56 @@
+# Environment files
+.env
+ui/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.uv/
+dist/
+*.egg-info/
+
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+crash.log
+crash.*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Chainlit
+.chainlit/
+chainlit.md
+ui/.chainlit/
+ui/chainlit.md
+
+# Lambda build artifacts
+iac/src/*.zip
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials (extra safety)
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
