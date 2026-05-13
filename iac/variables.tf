@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Project name used as prefix for all resource names"
   type        = string
-  default     = "trianai"
+  default     = "jarvis"
 }
 
 variable "embedding_model_arn" {
@@ -20,7 +20,7 @@ variable "embedding_model_arn" {
 variable "agent_model_id" {
   description = "Bedrock model ID used by the agent for inference"
   type        = string
-  default     = "eu.anthropic.claude-sonnet-4-6"
+  default     = "eu.amazon.nova-2-lite-v1:0"
 }
 
 variable "memory_expiry_days" {

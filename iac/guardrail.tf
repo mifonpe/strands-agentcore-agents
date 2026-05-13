@@ -1,7 +1,7 @@
-resource "aws_bedrock_guardrail" "trianai_guardrail" {
-  name                      = "trianai_guardrail"
-  blocked_input_messaging   = "This input is blocked by the trianai guardrail."
-  blocked_outputs_messaging = "This output is blocked by the trianai guardrail."
+resource "aws_bedrock_guardrail" "jarvis_guardrail" {
+  name                      = "jarvis_guardrail"
+  blocked_input_messaging   = "This input is blocked by the JARVIS guardrail."
+  blocked_outputs_messaging = "This output is blocked by the JARVIS guardrail."
   description               = "This is a test guardrail"
 
   content_policy_config {

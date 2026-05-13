@@ -64,7 +64,7 @@ resource "aws_iam_role_policy" "agentcore_runtime" {
       {
         Effect   = "Allow"
         Action   = ["bedrock:ApplyGuardrail"]
-        Resource = aws_bedrock_guardrail.trianai_guardrail.guardrail_arn
+        Resource = aws_bedrock_guardrail.jarvis_guardrail.guardrail_arn
       },
       # Retrieve from the Knowledge Base
       {

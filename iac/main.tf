@@ -61,6 +61,10 @@ resource "aws_s3vectors_index" "kb" {
   data_type       = "float32"
   dimension       = 1024
   distance_metric = "cosine"
+
+  metadata_configuration {
+    non_filterable_metadata_keys = ["AMAZON_BEDROCK_TEXT"]
+  }
 }
 
 # ── S3 Data Source Bucket ──────────────────────────────────────────────────────

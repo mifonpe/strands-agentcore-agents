@@ -55,49 +55,49 @@ resource "aws_lambda_permission" "agentcore_gateway" {
 # The agent can invoke this target to get a random commit message.
 # depends_on ensures the gateway role policy and Lambda permission are in place
 # before AgentCore validates access during CreateGatewayTarget.
-# resource "aws_bedrockagentcore_gateway_target" "commit_message" {
-#   gateway_identifier = aws_bedrockagentcore_gateway.main.gateway_id
-#   name               = "${var.project_name}-commit-message-target"
-#   description        = "Returns a random funny commit message from whatthecommit.com"
+resource "aws_bedrockagentcore_gateway_target" "commit_message" {
+  gateway_identifier = aws_bedrockagentcore_gateway.main.gateway_id
+  name               = "${var.project_name}-commit-message-target"
+  description        = "Returns a random funny commit message from whatthecommit.com"
 
-#   credential_provider_configuration {
-#     gateway_iam_role {}
-#   }
+  credential_provider_configuration {
+    gateway_iam_role {}
+  }
 
-#   target_configuration {
-#     mcp {
-#       lambda {
-#         lambda_arn = aws_lambda_function.commit_message.arn
+  target_configuration {
+    mcp {
+      lambda {
+        lambda_arn = aws_lambda_function.commit_message.arn
 
-#         tool_schema {
-#           inline_payload {
-#             name        = "get_commit_message"
-#             description = "Fetches a random funny commit message from whatthecommit.com"
+        tool_schema {
+          inline_payload {
+            name        = "get_commit_message"
+            description = "Fetches a random funny commit message from whatthecommit.com"
 
-#             input_schema {
-#               type = "object"
+            input_schema {
+              type = "object"
 
-#               property {
-#                 name     = "invoke"
-#                 type     = "boolean"
-#                 required = true
-#               }
-#             }
-#           }
-#         }
-#       }
-#     }
-#   }
+              property {
+                name     = "invoke"
+                type     = "boolean"
+                required = true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 
-#   depends_on = [
-#     aws_lambda_permission.agentcore_gateway,
-#     aws_iam_role_policy.agentcore_gateway,
-#   ]
+  depends_on = [
+    aws_lambda_permission.agentcore_gateway,
+    aws_iam_role_policy.agentcore_gateway,
+  ]
 
-#   lifecycle {
-#     ignore_changes = all
-#   }
-# }
+  lifecycle {
+    ignore_changes = all
+  }
+}
 
 # ── KV Store DynamoDB Table ────────────────────────────────────────────────────
 resource "aws_dynamodb_table" "kv_store" {
@@ -188,57 +188,57 @@ resource "aws_lambda_permission" "agentcore_gateway_kv_store" {
 }
 
 # # ── AgentCore Gateway KV Store Target ─────────────────────────────────────────
-# resource "aws_bedrockagentcore_gateway_target" "kv_store" {
-#   gateway_identifier = aws_bedrockagentcore_gateway.main.gateway_id
-#   name               = "${var.project_name}-kv-store-target"
-#   description        = "Stores and retrieves key-value pairs from DynamoDB"
+resource "aws_bedrockagentcore_gateway_target" "kv_store" {
+  gateway_identifier = aws_bedrockagentcore_gateway.main.gateway_id
+  name               = "${var.project_name}-kv-store-target"
+  description        = "Stores and retrieves key-value pairs from DynamoDB"
 
-#   credential_provider_configuration {
-#     gateway_iam_role {}
-#   }
+  credential_provider_configuration {
+    gateway_iam_role {}
+  }
 
-#   target_configuration {
-#     mcp {
-#       lambda {
-#         lambda_arn = aws_lambda_function.kv_store.arn
+  target_configuration {
+    mcp {
+      lambda {
+        lambda_arn = aws_lambda_function.kv_store.arn
 
-#         tool_schema {
-#           inline_payload {
-#             name        = "kv_store"
-#             description = "Store or retrieve a key-value pair in DynamoDB. Use action='put' with key and value to store, or action='get' with key to retrieve."
+        tool_schema {
+          inline_payload {
+            name        = "kv_store"
+            description = "Store or retrieve a key-value pair in DynamoDB. Use action='put' with key and value to store, or action='get' with key to retrieve."
 
-#             input_schema {
-#               type = "object"
+            input_schema {
+              type = "object"
 
-#               property {
-#                 name     = "action"
-#                 type     = "string"
-#                 required = true
-#               }
+              property {
+                name     = "action"
+                type     = "string"
+                required = true
+              }
 
-#               property {
-#                 name     = "key"
-#                 type     = "string"
-#                 required = true
-#               }
+              property {
+                name     = "key"
+                type     = "string"
+                required = true
+              }
 
-#               property {
-#                 name = "value"
-#                 type = "string"
-#               }
-#             }
-#           }
-#         }
-#       }
-#     }
-#   }
+              property {
+                name = "value"
+                type = "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 
-#   depends_on = [
-#     aws_lambda_permission.agentcore_gateway_kv_store,
-#     aws_iam_role_policy.agentcore_gateway,
-#   ]
+  depends_on = [
+    aws_lambda_permission.agentcore_gateway_kv_store,
+    aws_iam_role_policy.agentcore_gateway,
+  ]
 
-#   lifecycle {
-#     ignore_changes = all
-#   }
-# }
+  lifecycle {
+    ignore_changes = all
+  }
+}
