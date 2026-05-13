@@ -123,7 +123,7 @@ async def on_chat_start():
     """Assign a unique session ID and actor ID when a new chat starts."""
     mode = "remote (AgentCore)" if AGENT_RUNTIME_ARN else f"local ({AGENT_ENDPOINT_URL})"
     greeting_prompt = f"""
-    👋 Hello! I am TrianAI 🤖
+    👋 Hello! I am JARVIS 🤖
     I am a demo assistant based on AWS Bedrock AgentCore and Strands Agents
     I can do the following:
     - Answer questions using my knowledge base 📖

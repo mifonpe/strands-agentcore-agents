@@ -50,5 +50,5 @@ output "gateway_url" {
 
 output "guardrail" {
   description = "Bedrock Guardrail ID — set as GUARDRAIL_ID env var in the container"
-  value       = aws_bedrock_guardrail.trianai_guardrail.guardrail_id
+  value       = aws_bedrock_guardrail.jarvis_guardrail.guardrail_id
 }

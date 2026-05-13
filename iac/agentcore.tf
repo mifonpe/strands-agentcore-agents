@@ -62,7 +62,7 @@ resource "aws_bedrockagentcore_agent_runtime" "main" {
     AGENTCORE_MEMORY_ID   = aws_bedrockagentcore_memory.memory.id
     MODEL_ID              = var.agent_model_id
     AGENTCORE_GATEWAY_URL = "${aws_bedrockagentcore_gateway.main.gateway_url}"
-    GUARDRAIL_ID          = aws_bedrock_guardrail.trianai_guardrail.guardrail_id
+    GUARDRAIL_ID          = aws_bedrock_guardrail.jarvis_guardrail.guardrail_id
   }
 
   # IAM role the runtime container assumes for AWS API calls
